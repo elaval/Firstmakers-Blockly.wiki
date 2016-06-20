@@ -5,6 +5,8 @@ Blockly built-in blocks are defined in _/bower_components/google-blockly/blocks_
 
 Each block has a definition of the Block's appearance (visual components) and the Javascript code it generates:
 
+**Block definition**
+
     // -----------
     // light_on
     // -----------
@@ -21,10 +23,11 @@ Each block has a definition of the Block's appearance (visual components) and th
       }
     };
   
-Code generation
+**Code generation**
 
     Blockly.JavaScript['light_on'] = function(block) {
       var pin = block.getFieldValue('COLOR_PIN');
       var code = 'fm_digitalWrite('+parseInt(pin)+', true);\n';
       return code;
     };
+
