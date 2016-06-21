@@ -1,1 +1,3 @@
 The definition of new blocks ...
+
+[[images/diagram01.png]]
