@@ -62,7 +62,8 @@ Most of the blocks are defined using the Javascript API (as in the 'light_on' ex
 
 The 'this.jsonInit' instruction, allows to define a block message using the format "Set servo in pin %1 to %2 degrees" and a series of arguments (components) which will be replaced instead of the placeholders (%1, %2, ...). This is a flexible syntax that is suitable for using different languages that might use different order for the components.  For example, we could use "Set pin %1 to %2" in English and "Asignar %2 al pin %1" in Spanish.
 
-## Block definition
+## Multilanguage text
+You might have noticed that in the examples of block definition above, we are not using explicit text but 
 
 Blockly built-in blocks are defined in _/bower_components/google-blockly/blocks_compressed.js_.  First makers specific blocks are defined in file _app.blocks.definitions.js_
 
