@@ -508,18 +508,68 @@ For example:
 
 The device.servoWrite() function makes the respective calls to the board entity, modifying the pin Mode for SERVO functions and setting the right angle.
  
-### Board object
+### Boards (firmata.js)
 
 The board object used for connections with physical boards is part of the firmata nodejs module (node_modules/firmata).
 
 Besides the functionality for connecting / disconnecting boards (which is handled in BoardService at services/board.service.js) a board entity (once created) provides a Board API with the following functions (among others):
 
--pinMode(pin,mode)
--digitalWrite(pin,value)
--digitalRead(pin,callback)
--analogWrite(pin,value)
--analogRead(pin,callback)
--servoWrite(pin, degree)
--servoConfig(pin, min, max)
+- pinMode(pin,mode)
+- digitalWrite(pin,value)
+- digitalRead(pin,callback)
+- analogWrite(pin,value)
+- analogRead(pin,callback)
+- servoWrite(pin, degree)
+- servoConfig(pin, min, max)
 
-A detailed descripto of the Board API can be found at [[https://github.com/firmata/firmata.js]]
+A detailed descripton of the Board API can be found at [[https://github.com/firmata/firmata.js]]
+
+### VirtualBoardService
+
+The VirtualBoardService is an Angular Service that simulates the functionality of the firmata.js Board, but does not implement the actual firmata communication with a physical board.
+
+A virtual board is created through the function VirtualBoardService.createVirtualBoard().  For example 
+    myself.virtualBoard = VirtualBoardService.createVirtualBoard();
+
+This board provides the following functions:
+
+- board.pinMode(pin,mode)
+- board.digitalWrite(pin,value)
+- board.digitalRead(pin,callback)
+- board.analogWrite(pin,value)
+- board.analogRead(pin,callback)
+- board.servoWrite(pin,angle)
+
+It also provides the following constants:
+
+    board.HIGH = 1;
+    board.LOW = 0;
+    board.MODES = {
+      INPUT: 0x00,
+      OUTPUT: 0x01,
+      ANALOG: 0x02,
+      PWM: 0x03,
+      SERVO: 0x04,
+      SHIFT: 0x05,
+      I2C: 0x06,
+      ONEWIRE: 0x07,
+      STEPPER: 0x08,
+      SERIAL: 0x0A,
+      IGNORE: 0x7F,
+      UNKOWN: 0x10
+    }
+
+And the array board.pins[] with information for each of the 20 pins included in the virtual board (14 digital pins and 6 analog pins)
+
+        board.pins[pin] = {
+            mode: null, // Current mode of pin which is on the the board.MODES. 
+            value: 0, // Current value of the pin. when pin is digital and set to output it will be Board.HIGH or Board.LOW. If the pin is an analog pin it will be an numeric value between 0 and 1023. 
+            supportedModes: [ ], // Array of modes from board.MODES that are supported on this pin. 
+            analogChannel: 127, // Will be 127 for digital pins and the pin number for analog pins. 
+            state: 0 // For output pins this is the value of the pin on the board, for digital input it's the status of the pullup resistor (1 = pullup enabled, 0 = pullup disabled) 
+        }
+
+The pin values in this array can be used to represent a virtual device state.  For example, we use the Angular Directive 'virtualFirstmakers' (directives/virtualFirstmakers.js) with D3js code to modify the color of the yellow light (pin 5):
+
+          svgContainer.select(".yellow.light")
+           .attr("fill", board && board.pins[5].value ? "yellow" : "grey");
