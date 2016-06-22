@@ -332,7 +332,7 @@ For example,
 - If the virtual device can deal with the instruction (for example turning on a light), the instruction is derived to the virtual device
 - If the virtual device can not deal with the instruction, or the physical device has precedence (for example a sensor value is read from the physical device if present), the instruction is not sent to the virtual device.
 
-**Overview of  DeviceCommandService**
+**Overview of DeviceCommandService**
 
 DeviceCommandService is defined in _deviceCommand.service.js_ and has the following structure
 
@@ -370,7 +370,8 @@ DeviceCommandService is defined in _deviceCommand.service.js_ and has the follow
 
     }])
 
-** Use of promises **
+**Use of promises in some functions**
+
 Due to the asynchronous nature of many Javascript instructions, some of the DeviceCommandService functions do not return a direct value, but a promise to a future value.
 
 If you are not familiar with promises, they are a convenient way to avoid the use of callbacks as parameters when calling a function.  Instead a promise is return which is expected to resolved by calling a function defined with the 'then' method of the promise.
@@ -411,3 +412,63 @@ Retrieving values from pins (or sensors) is an asynchronous operation in firmata
       return deferred.promise;
     }
       
+The Javascript interpreter provides a way to handle async calls, and this is where we actually use the promise returned by some DeviceCommandService functions.
+
+    // digitalRead(pin).
+    wrapper = function(pin, callback) {  
+      pin = pin ? pin.toNumber() : 2;
+      DeviceCommandService.digitalRead(pin)
+      .then(function(value) {
+        callback(interpreter.createPrimitive(value));
+      })
+    };
+    
+    interpreter.setProperty(scope, 'fm_digitalRead',
+        interpreter.createAsyncFunction(wrapper));
+
+### DeviceService
+
+DeviceService is an Angular Service that provides and abstraction for dealing with Physical and Virtual Firstmakers devices.  The same module (let´s think of it as a Class) is used for creating physical and virtual devices and the only difference is in the type of board linked to the device (a firmata board or a virtual board).
+
+From the Application's point of view, the virtual device is created in the activate() function from main _Controller_ of our App (AppController defined in controller.js).
+
+    function activate() {
+        (...)
+        
+        myself.virtualBoard = VirtualBoardService.createVirtualBoard();
+        virtualDevice = DeviceService.createDevice(myself.virtualBoard);
+        DeviceCommandService.setVirtualDevice(virtualDevice);
+        
+        (...)
+    }
+
+The physical device is also created in the AppController, but only when a new board has been detected and connected:
+
+    /**
+     * Attempts to connect available ports
+     */
+    function connectBoard(ports) {
+        (...)
+        
+        BoardService.connect(firstPort)
+        .then(function(board) {
+            // Successful connection with first port!! (Yeah)
+            myself.physicalBoard = board;
+             
+            physicalDevice = DeviceService.createDevice(myself.physicalBoard);
+            (...)
+            DeviceCommandService.setPhysicalDevice(physicalDevice);
+            
+            (...)
+        })
+        (...)
+    }
+
+The Device is an intermediate entity that derives communication to actual boards (which deals mainly with reading/writing pins) and also provides some 'intelligence' to deal with Firstmakers shields.
+
+For example, a device can:
+
+- Convert de value of analog pin 0 [0 to 1023] to Celsius degrees when requesting the value of the temperature sensor.
+- Continuously read values of digital and analog pins when they change, and store current values for each pin.
+- Store a Motor configuration (which pin is used for speed and which for direction)
+  
