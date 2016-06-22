@@ -70,6 +70,8 @@ Blockly.Msg.FIRSTMAKERS_LIGHT_ON_TITLE
 
 This is a message identifier that will be translated into the defintive text depending on the selected language.
 
+[[images/light_on_en.png]][[images/light_on_es.png]]
+
 The initial version of Firstmakers-Blockly comes suports English and Spanish. The respective messages are defined in files 
 
 translations/firstmakersBlocks/en-js
