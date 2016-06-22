@@ -72,7 +72,19 @@ This is a message identifier that will be translated into the defintive text dep
 
 [[images/light_on_en.png]][[images/light_on_es.png]]
 
-The initial version of Firstmakers-Blockly comes suports English and Spanish. The respective messages are defined in files 
+The translation is achieved my defining the text for the respectives Blockly.Msg properties.
+
+Example:
+
+Blockly.Msg.FIRSTMAKERS_LIGHT_ON_TITLE = "prender luz";
+Blockly.Msg.FIRSTMAKERS_WHITE = "blanca";
+
+or
+
+Blockly.Msg.FIRSTMAKERS_LIGHT_ON_TITLE = "turn on light";
+Blockly.Msg.FIRSTMAKERS_WHITE = "white";
+
+The initial version of Firstmakers-Blockly supports English and Spanish. The respective messages are defined in files 
 
 translations/firstmakersBlocks/en-js
 translations/firstmakersBlocks/es-js
