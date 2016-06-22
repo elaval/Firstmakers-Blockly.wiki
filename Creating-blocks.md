@@ -319,3 +319,56 @@ For example
 But there is still a way to go until these commands are actually executed in the physical or virtual devices and/or boards.
 
 [[images/Command flow.png]]
+
+### DeviceCommandService
+
+Firstmakers-Blockly assumes that we have a virtual device (the representation of a device in the screen which could simuate some operations, such as turning on a light) and it might have an external device physically connected.
+
+The DeviceCommandService is an intermediate module that is aware of the existence of a Physical and a Virtual device (it has a reference to device object in internal variables) and decides wether the instructions/commands are sent to the physical device, virtual device or both of them.
+
+For example,
+
+- If no physical device is connected, no instruction is derived to a physical device
+- If the virtual device can deal with the instruction (for example turning on a light), the instruction is derived to the virtual device
+- If the virtual device can not deal with the instruction, or the physical device has precedence (for example reading a sensor value), the instruction is not sent to the virtual device.
+
+**Overview of  DeviceCommandService**
+
+DeviceCommandService is defined in _deviceCommand.service.js_ and has the following structure
+
+    angular.module('tideApp')
+    .service('DeviceCommandService',[function() {
+      var myself = this;
+     
+      // Public functions
+      (...)
+      myself.digitalWrite = digitalWrite;
+      (...)
+
+
+      
+      // Local variables
+      var physicalDevice = null;
+      var virtualDevice = null;
+      
+      (...)
+
+      /**
+       * Implementations of "external" functions
+       */
+      
+      // digitalWrite
+      function digitalWrite(pin,value) {
+        if (virtualDevice) {
+          virtualDevice.digitalWrite(pin,value);
+        }
+        
+        if (physicalDevice) {
+          physicalDevice.digitalWrite(pin,value);
+        }
+        
+      }
+      
+      (...)
+
+    }])
