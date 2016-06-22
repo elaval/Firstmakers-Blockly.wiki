@@ -290,10 +290,8 @@ DeviceCommandService is and AngularJS service that we have created to deal with 
 
 The Firstmakers Javascript commands that are recognised by the interpreter are:
 
-* alert(text) - Calls the prompt command with 
-* prompt(text)
-* fm_potentiometer() - Gets the value of the potentiometer (0 to 100) from a physical board if connected
-* fm_temperatureSensor() - Gets the value of the temperature sensor (Cº degrees) 
+* fm_potentiometer()
+* fm_temperatureSensor() 
 * fm_lightSensor()
 * fm_audioSensor()
 * fm_humiditySensor()
@@ -308,10 +306,16 @@ The Firstmakers Javascript commands that are recognised by the interpreter are:
 * fm_motor_config(id, powerPin, dirPin)
 * fm_motor_speed(id,speed)
 * fm_motor_direction(id, dir)
-* fm_say(text) - window.alert
+* fm_say(text)
 * fm_wait(time)
-* fm_potentiometer()
-* fm_potentiometer()
 
+## Device/Board functions
+The interpreter calls functions from the DeviceCommandService service
 
+For example
 
+    DeviceCommandService.digitalWrite(13,true)
+
+But there is still a way to go until these commands are actually executed in the physical or virtual devices and/or boards.
+
+[[images/Command flow.png]]
