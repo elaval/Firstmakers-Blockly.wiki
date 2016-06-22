@@ -143,6 +143,44 @@ New languages could be defined if the respective language file is provided and t
 
         <li ng-class="{'active': controller.selectedLanguage == 'en'}"><a ng-click="controller.changeLanguage('en')" href="#" translate="BUTTON_LANG_EN"></a></li>  
 
+## Block Javascript code
+
+When executed, each block in the workspace is transformed into Javascript code.
+
+For example 
+
+[[images/turn_on_digital_pin.png]]
+
+Is transformed into the following code
+
+    fm_digitalWrite(7,true);
+
+The generation of such code is defined in the Blockly.Javascipt object via a function that return the code for the respective block.  For example:
+
+    Blockly.JavaScript['digital_pin_on'] = function(block) {
+      var pin = block.getFieldValue('PIN');
+      var code = 'fm_digitalWrite('+pin+',true);\n';
+      return code;
+    };
+
+In the generation of the code we need some values that are defined by the user through the blocks Inputs & Fields.  Since fields have names, they can be obtained through the getFieldValue instruction:
+
+    var pin = block.getFieldValue('PIN');
+
+When the javascript code is a statement that is not expected to be the input for another block (it does not return a value) we use the above mentioned sintaxis for returning the code.  But when the block is an output block (its value can be used as input for other blocks) we must return an array with 2 elements (the code and the order for the operator presedence).
+
+For example:
+
+    Blockly.JavaScript['potentiometer'] = function(block) {
+      var code = 'fm_potentiometer()';
+      return [code, Blockly.JavaScript.ORDER_ATOMIC];
+    };
+
+The definition of all Javascript generators for Firstmakers is included in the same file as the Block definitions: 
+
+    _app.blocks.definitions.js_.
+
+
 ## Toolbox definition
 
 The actual list of available Blocks and the definitions of its categories is done in the tolbox.xml file.
@@ -277,10 +315,3 @@ The Firstmakers Javascript commands that are recognised by the interpreter are:
 
 
 
-**Code generation**
-
-    Blockly.JavaScript['light_on'] = function(block) {
-      var pin = block.getFieldValue('COLOR_PIN');
-      var code = 'fm_digitalWrite('+parseInt(pin)+', true);\n';
-      return code;
-    };
