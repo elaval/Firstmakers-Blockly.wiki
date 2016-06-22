@@ -330,7 +330,7 @@ For example,
 
 - If no physical device is connected, no instruction is derived to a physical device
 - If the virtual device can deal with the instruction (for example turning on a light), the instruction is derived to the virtual device
-- If the virtual device can not deal with the instruction, or the physical device has precedence (for example reading a sensor value), the instruction is not sent to the virtual device.
+- If the virtual device can not deal with the instruction, or the physical device has precedence (for example a sensor value is read from the physical device if present), the instruction is not sent to the virtual device.
 
 **Overview of  DeviceCommandService**
 
@@ -344,8 +344,6 @@ DeviceCommandService is defined in _deviceCommand.service.js_ and has the follow
       (...)
       myself.digitalWrite = digitalWrite;
       (...)
-
-
       
       // Local variables
       var physicalDevice = null;
@@ -368,7 +366,48 @@ DeviceCommandService is defined in _deviceCommand.service.js_ and has the follow
         }
         
       }
-      
       (...)
 
     }])
+
+** Use of promises **
+Due to the asynchronous nature of many Javascript instructions, some of the DeviceCommandService functions do not return a direct value, but a promise to a future value.
+
+If you are not familiar with promises, they are a convenient way to avoid the use of callbacks as parameters when calling a function.  Instead a promise is return which is expected to resolved by calling a function defined with the 'then' method of the promise.
+
+For example:
+
+    DeviceCommandService.digitalRead(13)
+    .then(function(value) {
+      // do something with the value of pin 13
+    })  
+
+Retrieving values from pins (or sensors) is an asynchronous operation in firmata, so all related functiosn are implemented as promises.  For example, digitalRead:
+ 
+    // digitalRead
+    function digitalRead(pin) {
+      var deferred = $q.defer();
+      
+      if (physicalDevice) {
+        physicalDevice.digitalRead(pin)
+        .then(function(value) {
+          deferred.resolve(value);
+        })
+        .catch(function(err) {
+          deferred.reject(err);
+        })
+      } else if (virtualDevice) {
+        virtualDevice.digitalRead(pin)
+        .then(function(value) {
+          deferred.resolve(value);
+        })
+        .catch(function(err) {
+          deferred.reject(err);
+        })
+      } else {
+        deferred.reject("No board");
+      }
+    
+      return deferred.promise;
+    }
+      
