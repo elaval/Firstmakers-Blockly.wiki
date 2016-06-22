@@ -129,7 +129,7 @@ New languages could be defined if the respective language file is provided and t
 
         <li ng-class="{'active': controller.selectedLanguage == 'en'}"><a ng-click="controller.changeLanguage('en')" href="#" translate="BUTTON_LANG_EN"></a></li>  
 
-Toolbox definition
+## Toolbox definition
 
 The actual list of available Blocks and the definitions of its categories is done in the tolbox.xml file.
 
