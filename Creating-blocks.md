@@ -457,6 +457,8 @@ The physical device is also created in the AppController, but only when a new bo
              
             physicalDevice = DeviceService.createDevice(myself.physicalBoard);
             (...)
+            physicalDevice.activatePinMonitor();
+
             DeviceCommandService.setPhysicalDevice(physicalDevice);
             
             (...)
@@ -471,4 +473,53 @@ For example, a device can:
 - Convert de value of analog pin 0 [0 to 1023] to Celsius degrees when requesting the value of the temperature sensor.
 - Continuously read values of digital and analog pins when they change, and store current values for each pin.
 - Store a Motor configuration (which pin is used for speed and which for direction)
+
+The device functionality is defined at DeviceService in _services/device.service.js_
   
+The monitor & update of pin values is triggered through the function activatePinMonitor(), which calls the board's analogRead() & digitalRead() function.  These functions are expected to be called only once, since they will call a callback function each time a value is updated in the respective pin.
+
+
+    device.activatePinMonitor = function() {
+      var myself = this;
+      
+      if (board && board.pins) {
+        board.analogRead(0, function(value) {
+            board.pins[board.analogPins[0]].value = value;
+            sensorValues.temperature = valueConverter.temperature(value);
+
+        })   
+        board.analogRead(1, function(value) {
+            board.pins[board.analogPins[1]].value = value;
+            sensorValues.light = valueConverter.light(value);
+        })          
+        (...)
+
+
+The activatePinMonitor() function is called on the physical device right after it´s creation.  For virtual devices this monitoring is not needed since pins values are updated whenever the value is changed.
+
+For defining additional device functions, it is needed a new function in the device object at _services/device.service.js_
+
+For example:
+
+    device.servoWrite = function(pin,angle) {
+        board.pinMode(pin, board.MODES.SERVO);
+        board.servoWrite(pin, angle);
+    }
+
+The device.servoWrite() function makes the respective calls to the board entity, modifying the pin Mode for SERVO functions and setting the right angle.
+ 
+### Board object
+
+The board object used for connections with physical boards is part of the firmata nodejs module (node_modules/firmata).
+
+Besides the functionality for connecting / disconnecting boards (which is handled in BoardService at services/board.service.js) a board entity (once created) provides a Board API with the following functions (among others):
+
+-pinMode(pin,mode)
+-digitalWrite(pin,value)
+-digitalRead(pin,callback)
+-analogWrite(pin,value)
+-analogRead(pin,callback)
+-servoWrite(pin, degree)
+-servoConfig(pin, min, max)
+
+A detailed descripto of the Board API can be found at [[https://github.com/firmata/firmata.js]]
