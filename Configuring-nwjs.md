@@ -27,14 +27,17 @@ WARNING:  the installation of some node modules (particularly serialport which i
 
 Once you have your code folder ready, you must place it in the right place for nwjs to recognise it.
 
- 
+On Windows and Linux
+- put your code in a folder named package.nw and place it in the same folder of NW.js binaries (where nw or nw.exe is located)
+
+On Mac
+- Put your code in a folder named app.nw in nwjs.app/Contents/Resources/
 
 
-- on 
+## Using nwjs-builder
+nwjs-builder is a handy tool that automates the process of downloading the right version of nwjs for the required platforms an placing the code in the right place.
 
-or you might use a handy tool 
-
-If you get the error message
+If we want to create a package for 
 
 Error: Cannot find module 'babel-runtime/helpers/toConsumableArray'
 
