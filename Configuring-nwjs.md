@@ -62,6 +62,15 @@ And voila!!   Your Firstmakers App will be located at
 
     Firstmakers-osx-x64/Firstmakers
 
+Some additional and useful options:  configure the app icons & include ffmpeg (for reproducing mp3 sounds):
+
+    $ nwb nwbuild -v 0.15.3 -p osx64 --with-ffmpeg --mac-icns code/images/app.icns code
+
+For several platforms at the same time:
+
+    $ nwb nwbuild -v 0.15.3 -p osx64,win32,win64,linux32,linux64 --with-ffmpeg --mac-icns code/images/app.icns --win-ico code/images/favicon.ico code
+
+## Error: Cannot find module 'babel-runtime/helpers/toConsumableArray'
 
 If when running nwjs-builder you get the error 
 
