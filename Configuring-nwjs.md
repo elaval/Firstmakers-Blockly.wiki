@@ -58,10 +58,14 @@ If you have Firstmakers-blockly code in the folder code, you can use nwjs-builde
      All done.
      $ 
 
+And voila!!   Your Firstmakers App will be located at
+
+    Firstmakers-osx-x64/Firstmakers
 
 
+If when running nwjs-builder you get the error 
 
-Error: Cannot find module 'babel-runtime/helpers/toConsumableArray'
+    Error: Cannot find module 'babel-runtime/helpers/toConsumableArray'
 
 You might need to install babel-runtime
 
