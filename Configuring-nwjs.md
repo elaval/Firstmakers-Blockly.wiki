@@ -37,7 +37,29 @@ On Mac
 ## Using nwjs-builder
 nwjs-builder is a handy tool that automates the process of downloading the right version of nwjs for the required platforms an placing the code in the right place.
 
-If we want to create a package for 
+If you have Firstmakers-blockly code in the folder code, you can use nwjs-builder to create the osx version with the following command:
+
+     $ nwb nwbuild -v 0.15.3 -p osx64 code
+    { version: 'v0.15.3',
+      flavor: 'normal',
+      targets: [ [ 'osx', 'x64' ] ],
+      path: 'code' }
+     0: Read package.json
+     1: Prepare build directory at Firstmakers-osx-x64
+     2: Copy binary from /Users/elaval/.nwjs-builder/caches/binary-nwjs-v0.15.3-osx-x64
+     3: Make working directory
+     4: Copy included files to /var/folders/xn/0sv7y66n0mq9mrrp12fb2y940000gn/T/d-116523-3399-63mzlk
+     5: Modify Info.plist at Firstmakers-osx-x64/nwjs.app/Contents/Info.plist
+     6: Copy application from /var/folders/xn/0sv7y66n0mq9mrrp12fb2y940000gn/T/d-116523-3399-63mzlk
+     7: Rename application to Firstmakers.app
+     8: Done
+     osx-x64 build: /Users/elaval/Documents/TIDE Proyectos/FirstmakersBlockly/builder/test/Firstmakers-osx-x64
+    
+     All done.
+     $ 
+
+
+
 
 Error: Cannot find module 'babel-runtime/helpers/toConsumableArray'
 
